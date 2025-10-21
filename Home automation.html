@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Realistic Home Automation Dashboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    background-color: #2f80ed;
+    padding: 20px 40px;
+    color: white;
+    font-weight: 600;
+    font-size: 1.8rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgb(47 128 237 / 0.3);
+  }
+
+  main {
+    flex-grow: 1;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+
+  .device-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.1);
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.3s ease;
+    text-align: center;
+  }
+
+  .device-card:hover {
+    box-shadow: 0 8px 25px rgb(47 128 237 / 0.3);
+  }
+
+  .device-header {
+    margin-bottom: 20px;
+  }
+
+  .device-icon {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    transition: filter 0.3s ease;
+  }
+
+  .glow {
+    filter: drop-shadow(0 0 8px #2f80ed);
+  }
+
+  .device-name {
+    font-weight: 600;
+    font-size: 1.3rem;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    margin: 0 auto;
+  }
+
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 34px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: 0.4s;
+  }
+
+  .slider::before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.4s;
+  }
+
+  input:checked + .slider {
+    background-color: #2f80ed;
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(24px);
+  }
+
+  .status {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-top: 15px;
+    color: #555;
+  }
+
+  @media (max-width: 600px) {
+    header {
+      font-size: 1.4rem;
+      padding: 15px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Smart Home Automation
+</header>
+
+<main>
+
+  <!-- Fan -->
+  <div class="device-card">
+    <div class="device-header">
+      <img
+        src="https://i.imgur.com/x7vFHE5.png"
+        alt="Ceiling Fan"
+        class="device-icon"
+        id="fanImg"
+      />
+      <div class="device-name">Ceiling Fan</div>
+    </div>
+    <label class="toggle-switch">
+      <input
+        type="checkbox"
+        id="fan"
+        checked
+        onchange="toggleFan(this.checked)"
+      />
+      <span class="slider"></span>
+    </label>
+    <div class="status" id="fanStatus">On</div>
+  </div>
+
+  <!-- Light -->
+  <div class="device-card">
+    <div class="device-header">
+      <img
+        src="https://i.imgur.com/s3Ujqkg.png"
+        alt="Light Bulb"
+        class="device-icon"
+        id="lightImg"
+      />
+      <div class="device-name">Living Room Light</div>
+    </div>
+    <label class="toggle-switch">
+      <input
+        type="checkbox"
+        id="light"
+        checked
+        onchange="toggleLight(this.checked)"
+      />
+      <span class="slider"></span>
+    </label>
+    <div class="status" id="lightStatus">On</div>
+  </div>
+
+  <!-- TV -->
+  <div class="device-card">
+    <div class="device-header">
+      <img
+        src="https://i.imgur.com/tvhUBGj.png"
+        alt="TV Screen Off"
+        class="device-icon"
+        id="tvImg"
+      />
+      <div class="device-name">Television</div>
+    </div>
+    <label class="toggle-switch">
+      <input
+        type="checkbox"
+        id="tv"
+        checked
+        onchange="toggleTV(this.checked)"
+      />
+      <span class="slider"></span>
+    </label>
+    <div class="status" id="tvStatus">On</div>
+  </div>
+
+  <!-- AC -->
+  <div class="device-card">
+    <div class="device-header">
+      <img
+        src="https://i.imgur.com/YoQJpCQ.png"
+        alt="AC Off"
+        class="device-icon"
+        id="acImg"
+      />
+      <div class="device-name">Air Conditioner</div>
+    </div>
+    <label class="toggle-switch">
+      <input
+        type="checkbox"
+        id="ac"
+        checked
+        onchange="toggleAC(this.checked)"
+      />
+      <span class="slider"></span>
+    </label>
+    <div class="status" id="acStatus">On</div>
+  </div>
+
+  <!-- Refrigerator -->
+  <div class="device-card">
+    <div class="device-header">
+      <img
+        src="https://i.imgur.com/58OQ75h.png"
+        alt="Fridge Off"
+        class="device-icon"
+        id="fridgeImg"
+      />
+      <div class="device-name">Refrigerator</div>
+    </div>
+    <label class="toggle-switch">
+      <input
+        type="checkbox"
+        id="fridge"
+        checked
+        onchange="toggleFridge(this.checked)"
+      />
+      <span class="slider"></span>
+    </label>
+    <div class="status" id="fridgeStatus">On</div>
+  </div>
+
+</main>
+
+<script>
+  function toggleFan(isOn) {
+    const fanImg = document.getElementById("fanImg");
+    const status = document.getElementById("fanStatus");
+    if (isOn) {
+      fanImg.src = "https://i.imgur.com/NvAY0JJ.gif"; // spinning fan GIF
+      status.textContent = "On";
+    } else {
+      fanImg.src = "https://i.imgur.com/x7vFHE5.png"; // static fan image
+      status.textContent = "Off";
+    }
+  }
+
+  function toggleLight(isOn) {
+    const lightImg = document.getElementById("lightImg");
+    const status = document.getElementById("lightStatus");
+    if (isOn) {
+      lightImg.src = "https://i.imgur.com/s3Ujqkg.png"; // glowing bulb (colored)
+      lightImg.classList.add("glow");
+      status.textContent = "On";
+    } else {
+      lightImg.src = "https://i.imgur.com/0uGsd3J.png"; // dim bulb (grayscale)
+      lightImg.classList.remove("glow");
+      status.textContent = "Off";
+    }
+  }
+
+  function toggleTV(isOn) {
+    const tvImg = document.getElementById("tvImg");
+    const status = document.getElementById("tvStatus");
+    if (isOn) {
+      tvImg.src = "https://i.imgur.com/HSQ3vW3.gif"; // TV playing animation
+      status.textContent = "On";
+    } else {
+      tvImg.src = "https://i.imgur.com/tvhUBGj.png"; // TV off image
+      status.textContent = "Off";
+    }
+  }
+
+  function toggleAC(isOn) {
+    const acImg = document.getElementById("acImg");
+    const status = document.getElementById
